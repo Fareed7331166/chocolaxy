@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chocolaxy – Handmade Chocolate &amp; Nuts</title>
+<meta name="description" content="Handmade chocolate with cashews, walnuts and peanuts. Order on WhatsApp or Instagram.">
+<link rel="icon" href="img/logo.png">
+<style>
+:root{--bg:#22060a;--card:#3a0f16;--gold:#e4c17e;--cream:#fff3d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--cream);font:18px/1.6 Georgia,"Times New Roman",serif;text-align:center}
+section,header,footer{padding:56px 20px;max-width:980px;margin:0 auto}
+h1{font-size:clamp(34px,10vw,56px);letter-spacing:.18em;color:var(--gold);font-weight:400}
+h2{color:var(--gold);font-weight:400;font-size:32px;margin-bottom:24px}
+.logo{width:min(230px,60vw)}
+.buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;padding:14px 28px;border-radius:40px;border:2px solid var(--gold);color:var(--gold);text-decoration:none;font-weight:700}
+.btn.main{background:var(--gold);color:#3a0f16}
+.grid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card{background:var(--card);border:1px solid #d9b37366;border-radius:16px;padding:16px}
+.card img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:10px}
+.card h3{margin-top:12px;color:var(--gold);font-weight:400}
+.pieces{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));align-items:center}
+.pieces img{width:100%;max-height:170px;object-fit:contain;filter:drop-shadow(0 10px 12px #000a)}
+.note{font-size:14px;opacity:.75;margin-top:16px}
+footer{border-top:1px solid #d9b37344;font-size:15px}
+</style>
+</head>
+<body>
+<header>
+  <img class="logo" src="img/logo.png" alt="Chocolaxy logo">
+  <h1>CHOCOLAXY</h1>
+  <p>Handmade chocolate, loaded with nuts.</p>
+  <div class="buttons">
+    <a class="btn main" data-wa href="#order">Order on WhatsApp</a>
+    <a class="btn" data-ig href="#order">Order on Instagram</a>
+  </div>
+</header>
+<section>
+  <h2>Our Collection</h2>
+  <div class="grid">
+    <div class="card"><img src="img/box6.jpg" alt="Box of six shaped chocolates"><h3>Six-Piece Gift Box</h3><p>Flower, rose, leaf, bow and clover shapes.</p></div>
+    <div class="card"><img src="img/bar.jpg" alt="Wrapped nut chocolate bar"><h3>Nut Chocolate Bar</h3><p>Milk chocolate with cashews, walnuts, peanuts and white chocolate.</p></div>
+  </div>
+  <p class="note">Box and wrapper pictures are for illustration.</p>
+</section>
+<section>
+  <h2>From Our Kitchen</h2>
+  <div class="pieces">
+    <img src="img/piece1.png" alt="Nut chocolate bar"><img src="img/piece2.png" alt="Nut chocolate bar">
+    <img src="img/piece3.png" alt="Nut chocolate bar"><img src="img/piece4.png" alt="Nut chocolate bar">
+  </div>
+</section>
+<section id="order">
+  <h2>Order Now</h2>
+  <p>Gift boxes for Eid, weddings, birthdays and more.<br>Message us for prices and delivery.</p>
+  <div class="buttons">
+    <a class="btn main" data-wa href="#order">WhatsApp</a>
+    <a class="btn" data-ig href="#order">Instagram</a>
+  </div>
+</section>
+<footer>
+  <p><strong>Allergy notice:</strong> contains cashews, walnuts, peanuts and milk.</p>
+  <p>© Chocolaxy</p>
+</footer>
+<script>
+// ===== EDIT THESE TWO LINES =====
+const WHATSAPP  = "";  // number with country code, digits only, e.g. 92 then your number without the first 0
+const INSTAGRAM = "";  // username only, without @
+// ================================
+function link(selector, value, url) {
+  document.querySelectorAll(selector).forEach(a => {
+    if (value) { a.href = url; a.target = "_blank"; a.rel = "noopener"; }
+    else a.addEventListener("click", () => alert("Ordering link coming soon."));
+  });
+}
+link("[data-wa]", WHATSAPP, "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent("Hello Chocolaxy, I would like to order."));
+link("[data-ig]", INSTAGRAM, "https://ig.me/m/" + INSTAGRAM);
+</script>
+</body>
+</html>
